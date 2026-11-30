@@ -70,7 +70,7 @@ async function cargar(){
     $('#app').innerHTML='<div class="tot"><div><b>'+ex.length+'</b><span>'+pl+'</span></div><div><b>'+docs+'</b><span>documentos</span></div><div><b>'+leg+'</b><span>legajos</span></div></div>'
     +(ex.length>6?'<div class="buscar"><input id="q" type="search" placeholder="Buscar en esta caja…"></div>':'')
     +'<ul id="lista">'+ex.map(x=>'<li data-t="'+esc((x.nombre+' '+(x.observaciones||'')+' '+x.n).toLowerCase())+'"><div class="n">'+esc(x.n)+'</div><div><div class="nom">'+esc(x.nombre)+'</div><div class="det">'
-      +[x.periodo,x.conservacion,x.legajos?x.legajos+' leg.':'',x.documentos?x.documentos+' docs':''].filter(Boolean).map(esc).join(' · ')+'</div>'
+      +[x.dep,x.periodo,x.conservacion,x.legajos?x.legajos+' leg.':'',x.documentos?x.documentos+' docs':''].filter(Boolean).map(esc).join(' · ')+'</div>'
       +(x.observaciones?'<span class="obs">'+esc(x.observaciones)+'</span>':'')+'</div></li>').join('')+'</ul>';
     const q=$('#q');
     if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.querySelectorAll('#lista li').forEach(li=>li.style.display=li.dataset.t.includes(v)?'':'none');});
